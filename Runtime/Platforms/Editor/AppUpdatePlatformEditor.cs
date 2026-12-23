@@ -17,8 +17,6 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
             set => EditorPrefs.SetInt(SimulationKey, (int) value);
         }
 
-        public bool IsDark => EditorGUIUtility.isProSkin;
-
         public UniTask<StoreCheck> CheckAsync(CancellationToken token) => UniTask.FromResult(Simulation switch {
             AppUpdateSimulation.Available        => StoreCheck.Found(StoreState.Update, "999.0"),
             AppUpdateSimulation.Required         => StoreCheck.Found(StoreState.Update, "999.0", minimum: "999.0"),

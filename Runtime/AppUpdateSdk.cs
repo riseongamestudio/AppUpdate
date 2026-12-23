@@ -92,7 +92,7 @@ namespace RiseOn.AppUpdate {
 
             prompting = true;
             try {
-                var choice = await AppUpdateDialog.AskAsync(AppUpdatePrompt.For(info, Texts, AppUpdateSettings.Current.sortingOrder), token);
+                var choice = await AppUpdateDialog.AskAsync(AppUpdatePrompt.For(info, Texts), token);
                 if (choice is not AppUpdateChoice.Update) {
                     var skip = choice is AppUpdateChoice.Skip;
                     PlayerPrefs.SetString(skip ? SkippedKey : PostponedKey, skip ? info.Release : DateTime.UtcNow.Ticks.ToString(CultureInfo.InvariantCulture));

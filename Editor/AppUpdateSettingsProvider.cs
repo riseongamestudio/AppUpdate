@@ -43,7 +43,6 @@ namespace RiseOn.AppUpdate.Editor {
                 if (section.Open) {
                     foreach (var text in root.Children[nameof(AppUpdateSettings.texts)].Children) text.Draw();
                     root.Children[nameof(AppUpdateSettings.customView)].Draw();
-                    root.Children[nameof(AppUpdateSettings.sortingOrder)].Draw();
                 }
             }
             tree.End();

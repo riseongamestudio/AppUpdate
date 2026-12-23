@@ -13,8 +13,6 @@ namespace RiseOn.AppUpdate.Platforms.IOS {
 
         private AppStoreListing listing;
 
-        public bool IsDark => ROAppUpdateIsDark() is not 0;
-
         public async UniTask<StoreCheck> CheckAsync(CancellationToken token) {
             try {
                 listing = await Find(token) ?? listing;
@@ -50,9 +48,6 @@ namespace RiseOn.AppUpdate.Platforms.IOS {
                 return AppStoreListing.Parse(request.downloadHandler.text);
             }
         }
-
-        [DllImport("__Internal")]
-        private static extern int ROAppUpdateIsDark();
 
         [DllImport("__Internal")]
         private static extern IntPtr ROAppUpdateRegion();

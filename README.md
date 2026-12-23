@@ -22,11 +22,12 @@ Package `com.riseon.appupdate`, namespace `RiseOn.AppUpdate`.
 | [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
 | `com.riseon.bootstrap` | Automatic, RiseOn registry | Boot step |
 | `com.riseon.core` | Automatic, RiseOn registry | Results, settings page and CLI actions |
+| `com.riseon.core.platformkit` | Automatic, RiseOn registry | The prompt, as the device's own dialog |
 | `com.cysharp.unitask` | Automatic, OpenUPM registry | Async API |
 | `com.google.external-dependency-manager` | Automatic, OpenUPM registry | Adds Google Play's in-app update library to Android builds |
 | `com.unity.nuget.newtonsoft-json` | Automatic, Unity registry | CLI action input |
-| `com.unity.modules.androidjni`, `jsonserialize`, `uielements`, `unitywebrequest` | Automatic, built into Unity | Android bridge, App Store lookup and the prompt |
-| `com.riseon.remoteconfig` 5 | Optional; the settings page has an Install button | Sets the minimum version without a new build |
+| `com.unity.modules.androidjni`, `jsonserialize`, `unitywebrequest` | Automatic, built into Unity | Android bridge and App Store lookup |
+| `com.riseon.remoteconfig` 6 | Optional; the settings page has an Install button | Sets the minimum version without a new build |
 
 The `ODIN_INSPECTOR_4_1` scripting symbol must be defined.
 
@@ -42,7 +43,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.google", "com.cysharp", "com.annulusgames"] }
   ],
   "dependencies": {
-    "com.riseon.appupdate": "1.0.0"
+    "com.riseon.appupdate": "2.0.0"
   }
 }
 ```
@@ -78,11 +79,11 @@ The App Update boot step runs with RiseOn Bootstrap in every game that has the p
 | No newer version | The game starts | |
 | A newer version exists | The prompt with **Update**, **Later** and **Skip this version**. After Later it does not come back for 3 days, after Skip not before the store has a newer version | **Prompt at boot**, **Remind after days** |
 | Below the minimum version | The prompt with **Update** only, again each time the player returns without updating | **Prompt at boot** set to Off, then read `AppUpdateSdk.Info`; or a custom view that returns `Later` or `Skip` |
-| Offline, or the store does not answer in 10 seconds | The game starts | The step's **On failure**: Ask Player shows Retry and Continue; **Time limit** |
+| Offline, or the store does not answer in 10 seconds | The game starts | The step's **On failure** and **Time limit** |
 | Below the minimum version while the store does not answer | The prompt with **Update** only | As above |
 | The store cannot open after **Update** | The game starts | The step's **On failure** |
 | The build does not come from the store, or the game is not on sale yet | The game starts | |
-| The custom view throws | The error is logged and the package's dialog is shown | |
+| The custom view throws | The error is logged and the device's dialog is shown | |
 
 With a Remote Config key the step waits for the Remote Config step first. If Remote Config does not load, the settings page's minimum version is used.
 

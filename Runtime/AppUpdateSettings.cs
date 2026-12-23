@@ -41,11 +41,8 @@ namespace RiseOn.AppUpdate {
         [SerializeField, Min(0), Tooltip("Days before an optional update is offered again after the player chose Later. The Editor asks every time.")]
         internal float remindAfterDays = 3;
 
-        [SerializeField, Tooltip("The game's own prompt: a prefab with an AppUpdateView on its root. Empty for the pack's dialog.")]
+        [SerializeField, Tooltip("The game's own prompt: a prefab with an AppUpdateView on its root. Empty for the device's own dialog.")]
         internal AppUpdateView customView;
-
-        [SerializeField, Tooltip("The sorting order of the prompt over the game's other screens.")]
-        internal int sortingOrder = 30000;
 
         [SerializeField]
         internal AppUpdateTexts texts = new();

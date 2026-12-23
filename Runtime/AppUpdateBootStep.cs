@@ -16,7 +16,10 @@ namespace RiseOn.AppUpdate {
 
         public override BootStepSettings CreateDefaults() {
             // An update check must not keep players out while they are offline. A project that wants otherwise changes these in its boot profile.
-            var result = new BootStepSettings { FailureTitle = "Could not check for updates", FailureMessage = "Please check your connection and try again.", OnFailure = BootFailureMode.Continue, TimeLimit = 10 };
+            var result = new BootStepSettings {
+                TimeLimit = 10,
+                Options   = new BootFailureOptions { Title = "Could not check for updates", ContinueFromAttempt = 1 }
+            };
             result.Stages.Add(new(nameof(AppUpdateBootStage.Check), "Checking for updates"));
             result.Stages.Add(new(nameof(AppUpdateBootStage.Prompt), "Update available"));
             return result;
@@ -26,9 +29,6 @@ namespace RiseOn.AppUpdate {
             declaration.Stages<AppUpdateBootStage>();
             if (remoteConfig != null && AppUpdateSettings.Current.minimumVersionKey != 0) declaration.After(remoteConfig);
         }
-
-        public override UniTask<BootResult> RecoverAsync(BootAction action, BootContext context, CancellationToken token) =>
-            action is BootAction.Continue ? UniTask.FromResult(BootResult.Degraded("The player goes on without the update check", postcondition: true)) : base.RecoverAsync(action, context, token);
 
         public override async UniTask<BootResult> ExecuteAsync(BootContext context, CancellationToken token) {
             context.Begin(AppUpdateBootStage.Check);
@@ -45,7 +45,7 @@ namespace RiseOn.AppUpdate {
             if (!AppUpdateSdk.ShouldPrompt(info)) return BootResult.Succeeded(info + ", postponed or skipped by the player");
 
             context.Begin(AppUpdateBootStage.Prompt);
-            using (await context.WaitForPlayerAsync(token)) {
+            using (context.WaitForPlayer()) {
                 while (true) {
                     var prompt = await AppUpdateSdk.PromptAsync(info, token);
                     if (!prompt.IsSuccess) return Failed(prompt, nameof(AppUpdateBootStage.Prompt));
@@ -59,7 +59,7 @@ namespace RiseOn.AppUpdate {
             }
 
             static BootResult Failed(Result<AppUpdateCode> result, string phase) =>
-                BootResult.Failed(new BootFailure("RiseOn.AppUpdate", result.Code.ToString(), phase, "Could not check for updates", result.Error.Message, new[] { BootAction.Retry, BootAction.Continue }, exception: result.Error.Exception));
+                BootResult.Failed(new BootFailure("RiseOn.AppUpdate", result.Code.ToString(), phase, "Could not check for updates", result.Error.Message, exception: result.Error.Exception));
         }
     }
 }

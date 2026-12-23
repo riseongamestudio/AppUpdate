@@ -133,8 +133,8 @@ namespace RiseOn.AppUpdate.Tests.Editor {
         [Test]
         public void RequiredPromptOnlyOffersTheUpdate() {
             var texts    = new AppUpdateTexts { Message = "New {0}", RequiredMessage = "Old {0}" };
-            var optional = AppUpdatePrompt.For(new AppUpdateInfo(AppUpdateStatus.Available, "1", null, null, true), texts, 7);
-            var required = AppUpdatePrompt.For(new AppUpdateInfo(AppUpdateStatus.Required, "1", null, "2", false), texts, 7);
+            var optional = AppUpdatePrompt.For(new AppUpdateInfo(AppUpdateStatus.Available, "1", null, null, true), texts);
+            var required = AppUpdatePrompt.For(new AppUpdateInfo(AppUpdateStatus.Required, "1", null, "2", false), texts);
             Assert.That(optional.Later, Is.EqualTo("Later"));
             Assert.That(optional.Message, Is.EqualTo("New " + Application.productName));
             Assert.That(optional.Skip, Is.EqualTo("Skip this version"));
@@ -147,8 +147,7 @@ namespace RiseOn.AppUpdate.Tests.Editor {
         [Test]
         public void BootDefaultsLetThePlayerIn() {
             var defaults = AppUpdateSdk.Boot.CreateDefaults();
-            Assert.That(defaults.OnFailure, Is.EqualTo(BootFailureMode.Continue));
-            Assert.That(defaults.Actions, Is.EqualTo(new[] { BootAction.Retry, BootAction.Continue }));
+            Assert.That(((BootFailureOptions)defaults.Options).OnFailure, Is.EqualTo(BootFailureAction.Continue));
             Assert.That(defaults.TimeLimit, Is.GreaterThan(0));
         }
 

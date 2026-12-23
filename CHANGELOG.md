@@ -1,5 +1,12 @@
 # Change log
 
+## [2.0.0] - 2026-12-23
+
+- **Breaking:** needs RiseOn.Bootstrap 9. What happens when the step fails is now chosen in the step's own settings on the Bootstrap page. The default is to continue.
+- The prompt is the device's own dialog, through RiseOn.Core.PlatformKit.
+- **Breaking:** **Sorting order** and `AppUpdatePrompt.SortingOrder` are removed. A custom view sets the order on its own Canvas or panel.
+- **Breaking:** the Remote Config key needs RiseOn.RemoteConfig 6.
+
 ## [1.0.0] - 2026-12-23
 
 - Checks Google Play and the App Store for a newer version, at startup or when the game asks.

@@ -30,8 +30,6 @@ namespace RiseOn.AppUpdate {
     }
 
     internal interface IAppUpdatePlatform {
-        /// <summary>Whether the device, or the Editor, shows dark screens.</summary>
-        bool IsDark { get; }
         UniTask<StoreCheck> CheckAsync(CancellationToken token);
         UniTask<Result<AppUpdateCode>> UpdateAsync();
     }

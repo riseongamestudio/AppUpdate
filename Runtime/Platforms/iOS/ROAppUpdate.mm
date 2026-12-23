@@ -1,10 +1,6 @@
-#import <UIKit/UIKit.h>
+#import <Foundation/Foundation.h>
 
 extern "C" {
-
-int ROAppUpdateIsDark() {
-    return UIScreen.mainScreen.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark;
-}
 
 // Valid until the next call.
 const char *ROAppUpdateRegion() {

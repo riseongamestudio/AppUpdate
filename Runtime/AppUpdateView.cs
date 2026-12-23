@@ -11,18 +11,16 @@ namespace RiseOn.AppUpdate {
         public readonly string Title, Message, Update;
         /// <summary>The Later and Skip this version buttons; null when the update is required.</summary>
         public readonly string Later, Skip;
-        /// <summary>The settings page's sorting order; use it on the view's Canvas or panel.</summary>
-        public readonly int SortingOrder;
 
         public bool IsRequired => Info.Status is AppUpdateStatus.Required;
 
-        private AppUpdatePrompt(AppUpdateInfo info, string title, string message, string update, string later, string skip, int sortingOrder) {
-            Info = info; Title = title; Message = message; Update = update; Later = later; Skip = skip; SortingOrder = sortingOrder;
+        private AppUpdatePrompt(AppUpdateInfo info, string title, string message, string update, string later, string skip) {
+            Info = info; Title = title; Message = message; Update = update; Later = later; Skip = skip;
         }
 
-        internal static AppUpdatePrompt For(AppUpdateInfo info, AppUpdateTexts texts, int sortingOrder) {
+        internal static AppUpdatePrompt For(AppUpdateInfo info, AppUpdateTexts texts) {
             var required = info.Status is AppUpdateStatus.Required;
-            return new(info, Fill(required ? texts.requiredTitle : texts.title), Fill(required ? texts.requiredMessage : texts.message), Fill(texts.update), required ? null : Fill(texts.later), required ? null : Fill(texts.skip), sortingOrder);
+            return new(info, Fill(required ? texts.requiredTitle : texts.title), Fill(required ? texts.requiredMessage : texts.message), Fill(texts.update), required ? null : Fill(texts.later), required ? null : Fill(texts.skip));
 
             static string Fill(string text) => (text ?? "").Replace("{0}", Application.productName);
         }

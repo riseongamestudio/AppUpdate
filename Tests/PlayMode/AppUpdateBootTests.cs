@@ -62,7 +62,7 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             store.answer = StoreCheck.Found(StoreState.Update, "9.0");
             using var boot = Start();
             yield return Until(boot, () => Dialog() != null);
-            Press(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.LaterName));
+            Press("Later");
             yield return Until(boot, () => Step(boot).State is BootState.Finished);
             Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Succeeded));
             Assert.That(store.updates, Is.Zero);
@@ -76,7 +76,7 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             store.answer = StoreCheck.Found(StoreState.Update, release: "42");
             using var boot = Start();
             yield return Until(boot, () => Dialog() != null);
-            Press(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.SkipName));
+            Press("Skip this version");
             yield return Until(boot, () => Step(boot).State is BootState.Finished);
             Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Succeeded));
             Assert.That(store.updates, Is.Zero);
@@ -95,9 +95,9 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             store.results = new[] { Result<AppUpdateCode>.Success(AppUpdateCode.Canceled), Failure() };
             using var boot = Start();
             yield return Until(boot, () => Dialog() != null);
-            Assert.That(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.LaterName), Is.Null);
-            Assert.That(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.SkipName), Is.Null);
-            Press(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.UpdateName));
+            Assert.That(Find("Later"), Is.Null);
+            Assert.That(Find("Skip this version"), Is.Null);
+            Press("Update");
             yield return Until(boot, () => store.updates == 1);
             yield return null;
             yield return Until(boot, () => Dialog() != null);
@@ -105,9 +105,9 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
 
             // The store cannot open: the step fails, and the settings decide what follows.
             LogAssert.Expect(LogType.Error, new Regex("no store"));
-            Press(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.UpdateName));
+            Press("Update");
             yield return Until(boot, () => Step(boot).Result != null);
-            Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Degraded), "the default lets the player in");
+            Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Failed));
             yield return Until(boot, () => boot.Snapshot.State is BootRunState.Completed);
         }
 
@@ -129,7 +129,7 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             LogAssert.Expect(LogType.Error, new Regex("custom update view failed"));
             using var boot = Start();
             yield return Until(boot, () => Dialog() != null);
-            Press(Dialog().rootVisualElement.Q<Button>(AppUpdateDialog.UpdateName));
+            Press("Update");
             yield return Until(boot, () => Step(boot).State is BootState.Finished);
             Assert.That(store.updates, Is.EqualTo(1));
         }
@@ -140,24 +140,22 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             store.answer = StoreCheck.Failed("offline");
             using var boot = Start();
             yield return Until(boot, () => boot.Snapshot.State is BootRunState.Completed);
-            Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Degraded));
+            Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Failed));
         }
 
         [UnityTest]
         public IEnumerator OfflineAsksWhenTheProjectWantsIt() {
             LogAssert.Expect(LogType.Error, new Regex("offline"));
             store.answer = StoreCheck.Failed("offline");
-            var window = new Window();
-            var step   = new AppUpdateBootStep();
-            var asks   = step.CreateDefaults();
-            asks.OnFailure = BootFailureMode.AskPlayer;
-            using var boot = new BootHarness(window, new[] { asks }, step);
+            var step = new AppUpdateBootStep();
+            var asks = step.CreateDefaults();
+            ((BootFailureOptions) asks.Options).OnFailure = BootFailureAction.AskPlayer;
+            using var boot = new BootHarness(new[] { asks }, step);
             boot.Start();
-            yield return Until(boot, () => window.request != null);
-            Assert.That(window.request.Choices.Select(choice => choice.Action), Is.EqualTo(new[] { BootAction.Retry, BootAction.Continue }));
-            Assert.That(window.request.Failure.Code, Is.EqualTo(nameof(AppUpdateCode.StoreUnavailable)));
+            yield return Until(boot, () => Dialog() != null);
+            Assert.That(Dialog().Query<Button>().ToList().Count, Is.EqualTo(2));
             store.answer = StoreCheck.Found(StoreState.NoUpdate);
-            window.answer.TrySetResult(BootAction.Retry);
+            Press("Retry");
             yield return Until(boot, () => boot.Snapshot.State is BootRunState.Completed);
             Assert.That(Step(boot).Result.Outcome, Is.EqualTo(BootOutcome.Succeeded));
         }
@@ -188,16 +186,18 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
         }
 
         private static BootHarness Start() {
-            var boot = new BootHarness(new Window(), new AppUpdateBootStep());
+            var boot = new BootHarness(new AppUpdateBootStep());
             boot.Start();
             return boot;
         }
 
         private static BootStepSnapshot Step(BootHarness boot) => boot.Snapshot.Steps.Single();
-        private static UIDocument Dialog() => UnityEngine.Object.FindAnyObjectByType<AppUpdateDialog>()?.GetComponent<UIDocument>();
+        private static VisualElement Dialog() => Resources.FindObjectsOfTypeAll<UIDocument>().Select(document => document.rootVisualElement?.Q("platform-alert")).FirstOrDefault(view => view != null);
+        private static Button Find(string text) => Dialog().Query<Button>().ToList().SingleOrDefault(button => button.text == text);
         private static Result<AppUpdateCode> Failure() => Result<AppUpdateCode>.Failure(AppUpdateCode.StoreUnavailable, new ResultError("UpdateAsync", "no store"));
 
-        private static void Press(Button button) {
+        private static void Press(string text) {
+            var button = Find(text);
             using var submit = NavigationSubmitEvent.GetPooled();
             submit.target = button;
             button.SendEvent(submit);
@@ -218,19 +218,8 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             internal IReadOnlyList<Result<AppUpdateCode>> results = Array.Empty<Result<AppUpdateCode>>();
             internal int updates;
 
-            public bool IsDark => true;
             public UniTask<StoreCheck> CheckAsync(CancellationToken token) => UniTask.FromResult(answer);
             public UniTask<Result<AppUpdateCode>> UpdateAsync() => UniTask.FromResult(updates++ < results.Count ? results[updates - 1] : Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened));
-        }
-
-        private sealed class Window : IBootDecisionWindow {
-            internal readonly UniTaskCompletionSource<BootAction> answer = new();
-            internal BootDecisionRequest request;
-
-            public UniTask<BootAction> ShowAsync(BootDecisionRequest shown, CancellationToken token) {
-                request = shown;
-                return answer.Task.AttachExternalCancellation(token);
-            }
         }
     }
 

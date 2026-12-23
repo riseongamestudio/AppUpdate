@@ -19,15 +19,6 @@ namespace RiseOn.AppUpdate.Platforms.Android {
             }
         }
 
-        public bool IsDark {
-            get {
-                using var activity      = Activity;
-                using var resources     = activity.Call<AndroidJavaObject>("getResources");
-                using var configuration = resources.Call<AndroidJavaObject>("getConfiguration");
-                return (configuration.Get<int>("uiMode") & 0x30) is 0x20;
-            }
-        }
-
         public async UniTask<StoreCheck> CheckAsync(CancellationToken token) {
             var (code, error, message) = await Call("check").AttachExternalCancellation(token);
             return code switch {

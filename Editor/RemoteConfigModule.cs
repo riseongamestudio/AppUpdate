@@ -10,8 +10,8 @@ namespace RiseOn.AppUpdate.Editor {
     /// <summary>The Remote Config key of the minimum version: a drop-down of that pack's string keys, or a way to install the pack.</summary>
     internal static class RemoteConfigModule {
         internal const string Package = "com.riseon.remoteconfig";
-        internal const string Version = "5.0.0";
-        internal const string Range = ">=5.0.0 <6.0.0";
+        internal const string Version = "6.0.0";
+        internal const string Range = ">=6.0.0 <7.0.0";
 
         private const string Tooltip = "A Remote Config string key whose value, such as 1.4.0, replaces the minimum version. An empty value keeps the page's.";
 
