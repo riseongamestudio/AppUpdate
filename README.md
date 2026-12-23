@@ -121,7 +121,7 @@ public sealed class VersionRow : MonoBehaviour {
 }
 ```
 
-In the Editor, **Editor simulation** on the settings page picks what the store answers. On Android, test with a build that Google Play installed, for example from an internal testing track: Google Play does not answer for other builds.
+In the Editor, **Editor simulation** on the settings page picks what the store answers. On Android, test with a build that Google Play installed, for example from an internal testing track: for other builds Google Play reports no update, or an error.
 
 ## Components
 
