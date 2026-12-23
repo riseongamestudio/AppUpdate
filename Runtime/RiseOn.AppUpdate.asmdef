@@ -1,0 +1,20 @@
+{
+  "name": "RiseOn.AppUpdate",
+  "rootNamespace": "RiseOn.AppUpdate",
+  "references": [
+    "UniTask",
+    "RiseOn.Core",
+    "RiseOn.Bootstrap"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

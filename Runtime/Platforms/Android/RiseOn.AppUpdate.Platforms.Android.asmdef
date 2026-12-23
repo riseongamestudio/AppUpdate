@@ -1,0 +1,23 @@
+{
+  "name": "RiseOn.AppUpdate.Platforms.Android",
+  "rootNamespace": "RiseOn.AppUpdate.Platforms.Android",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.Core",
+    "UniTask"
+  ],
+  "includePlatforms": [
+    "Android",
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

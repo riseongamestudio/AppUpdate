@@ -1,0 +1,26 @@
+{
+  "name": "RiseOn.AppUpdate.Tests.PlayMode",
+  "rootNamespace": "RiseOn.AppUpdate.Tests.PlayMode",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.Bootstrap",
+    "RiseOn.Bootstrap.Testing",
+    "RiseOn.Core",
+    "UniTask"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1",
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

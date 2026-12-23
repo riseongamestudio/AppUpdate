@@ -1,0 +1,31 @@
+{
+  "name": "RiseOn.AppUpdate.Tests.Editor",
+  "rootNamespace": "RiseOn.AppUpdate.Tests.Editor",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.AppUpdate.Editor",
+    "RiseOn.AppUpdate.Platforms.Editor",
+    "RiseOn.AppUpdate.Platforms.IOS",
+    "RiseOn.Bootstrap",
+    "RiseOn.Core",
+    "RiseOn.Core.Editor",
+    "UniTask"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1",
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

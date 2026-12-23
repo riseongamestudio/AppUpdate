@@ -7,32 +7,6 @@ permissions:
   contents: read
 jobs:
   lint:
-    if: github.repository != 'riseongamestudio/PackageTemplate'
-    uses: riseongamestudio/upm/.github/workflows/pack-lint.yml@f1e29294282e631523e2fdf76ae2eb377dcba9ce
+    uses: riseongamestudio/upm/.github/workflows/pack-lint.yml@2692da467eb5cc036c07d7bcb757260535cedaba
     with:
-      tooling-sha: f1e29294282e631523e2fdf76ae2eb377dcba9ce
-  template:
-    if: github.repository == 'riseongamestudio/PackageTemplate'
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Check out the candidate init and English validator
-        uses: actions/checkout@v4
-        with:
-          repository: riseongamestudio/upm
-          ref: f1e29294282e631523e2fdf76ae2eb377dcba9ce
-          path: .candidate-tooling
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Initialize and validate the actual skeleton
-        run: python -B .github/scripts/check_template.py --candidate-tooling-root .candidate-tooling
+      tooling-sha: 2692da467eb5cc036c07d7bcb757260535cedaba

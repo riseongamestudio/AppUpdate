@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play's in-app updates; RiseOnAppUpdate.androidlib compiles against the same version. -->
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="com.google.android.play:app-update:2.1.0" />
+  </androidPackages>
+</dependencies>

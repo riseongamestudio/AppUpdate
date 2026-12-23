@@ -1,0 +1,25 @@
+{
+  "name": "RiseOn.AppUpdate.Editor",
+  "rootNamespace": "RiseOn.AppUpdate.Editor",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.AppUpdate.Platforms.Editor",
+    "RiseOn.Bootstrap",
+    "RiseOn.Bootstrap.Editor",
+    "RiseOn.Core",
+    "RiseOn.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

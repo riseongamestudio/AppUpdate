@@ -1,0 +1,27 @@
+{
+  "name": "RiseOn.AppUpdate.RemoteConfig",
+  "rootNamespace": "RiseOn.AppUpdate.RemoteConfig",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.Bootstrap",
+    "RiseOn.RemoteConfig"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1",
+    "APPUPDATE_SUPPORT_REMOTECONFIG"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.riseon.remoteconfig",
+      "expression": "[5.0.0,6.0.0)",
+      "define": "APPUPDATE_SUPPORT_REMOTECONFIG"
+    }
+  ],
+  "noEngineReferences": false
+}

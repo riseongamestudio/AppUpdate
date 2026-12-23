@@ -1,4 +1,4 @@
-*.cs -text whitespace=cr-at-eol
+*.cs -text
 /.github export-ignore
 /tools export-ignore
 /riseon-pack.json export-ignore
@@ -9,10 +9,8 @@
 /.gitignore export-ignore
 /.riseon-cache export-ignore
 /.riseon-state export-ignore
-
 /tools/riseon.py -text
 /tools.meta export-ignore
 /CONTRIBUTING.md.meta export-ignore
 /riseon-pack.json.meta export-ignore
 /riseon-tooling.json.meta export-ignore
-/.npmignore export-ignore

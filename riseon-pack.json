@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/PackageTemplate",
+  "repository": "riseongamestudio/AppUpdate",
+  "description": "Asks players to update the game: checks Google Play and the App Store for a new version and blocks versions that are too old.",
   "packages": [
     {
-      "name": "com.riseon.packagename",
+      "name": "com.riseon.appupdate",
       "path": ".",
-      "namespace": "RiseOn.PackageName"
+      "namespace": "RiseOn.AppUpdate"
     }
-  ],
-  "description": "A starter package template for RiseOn Unity packages."
+  ]
 }

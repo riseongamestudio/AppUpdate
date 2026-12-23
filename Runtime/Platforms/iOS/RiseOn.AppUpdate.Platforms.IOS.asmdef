@@ -1,0 +1,23 @@
+{
+  "name": "RiseOn.AppUpdate.Platforms.IOS",
+  "rootNamespace": "RiseOn.AppUpdate.Platforms.IOS",
+  "references": [
+    "RiseOn.AppUpdate",
+    "RiseOn.Core",
+    "UniTask"
+  ],
+  "includePlatforms": [
+    "iOS",
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
