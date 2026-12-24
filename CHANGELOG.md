@@ -1,5 +1,11 @@
 # Change log
 
+## [2.1.0] - 2026-12-24
+
+- On iOS the App Store page opens over the game, so closing it returns to the game at once.
+- In the Editor, **Update** shows the build target's own screens. After Google Play's stand-in installed the update, Play mode ends and the simulation answers Latest.
+- The prompt comes from `com.riseon.platform`, which replaces `com.riseon.core.platformkit`.
+
 ## [2.0.1] - 2026-12-24
 
 - On Android the store page opens in Google Play itself. Phones with a second app store, such as Xiaomi's, asked the player which app to use.

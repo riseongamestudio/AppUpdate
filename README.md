@@ -22,7 +22,7 @@ Package `com.riseon.appupdate`, namespace `RiseOn.AppUpdate`.
 | [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
 | `com.riseon.bootstrap` | Automatic, RiseOn registry | Boot step |
 | `com.riseon.core` | Automatic, RiseOn registry | Results, settings page and CLI actions |
-| `com.riseon.core.platformkit` | Automatic, RiseOn registry | The prompt, as the device's own dialog |
+| `com.riseon.platform` | Automatic, RiseOn registry | The prompt, as the device's own dialog, and the store page |
 | `com.cysharp.unitask` | Automatic, OpenUPM registry | Async API |
 | `com.google.external-dependency-manager` | Automatic, OpenUPM registry | Adds Google Play's in-app update library to Android builds |
 | `com.unity.nuget.newtonsoft-json` | Automatic, Unity registry | CLI action input |
@@ -43,7 +43,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.google", "com.cysharp", "com.annulusgames"] }
   ],
   "dependencies": {
-    "com.riseon.appupdate": "2.0.1"
+    "com.riseon.appupdate": "2.1.0"
   }
 }
 ```
@@ -58,7 +58,7 @@ Local: set the dependency to a `file:` path, `"com.riseon.appupdate": "file:D:/p
 | | Android | iOS |
 |---|---|---|
 | Where the check asks | Google Play, through its in-app update library | The App Store's public lookup, in the player's region first |
-| What **Update** does | Google Play updates over the game and restarts it; if it cannot, the game's store page opens | The game's App Store page opens |
+| What **Update** does | Google Play updates over the game and restarts it; if it cannot, the game's store page opens | The game's App Store page opens over the game |
 | Store version number | Not told by Google Play | `AppUpdateInfo.StoreVersion` |
 | How soon a release is seen | When Google Play offers it to that player, so a staged rollout is respected | Usually within a day; Apple's lookup lags behind the store |
 
@@ -122,7 +122,7 @@ public sealed class VersionRow : MonoBehaviour {
 }
 ```
 
-In the Editor, **Editor simulation** on the settings page picks what the store answers. On Android, test with a build that Google Play installed, for example from an internal testing track: for other builds Google Play reports no update, or an error.
+In the Editor, **Editor simulation** on the settings page picks what the store answers, and **Update** shows what the build target's store does: Google Play's update screen, after which Play mode ends as the game would restart, or the App Store page. On Android, test with a build that Google Play installed, for example from an internal testing track: for other builds Google Play reports no update, or an error.
 
 ## Components
 

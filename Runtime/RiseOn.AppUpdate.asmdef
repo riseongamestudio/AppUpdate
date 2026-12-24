@@ -4,7 +4,7 @@
   "references": [
     "UniTask",
     "RiseOn.Core",
-    "RiseOn.Core.PlatformKit",
+    "RiseOn.Platform",
     "RiseOn.Bootstrap"
   ],
   "includePlatforms": [],

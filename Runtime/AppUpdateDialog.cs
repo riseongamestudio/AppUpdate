@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using RiseOn.Core.PlatformKit;
+using RiseOn.Platform;
 using UnityEngine;
 
 namespace RiseOn.AppUpdate {
@@ -30,7 +30,7 @@ namespace RiseOn.AppUpdate {
             Add(AppUpdateChoice.Update, prompt.Update);
             Add(AppUpdateChoice.Skip, prompt.Skip);
             Add(AppUpdateChoice.Later, prompt.Later, PlatformAlertActionStyle.Cancel);
-            return choices[await PlatformAlert.ShowAsync(new PlatformAlertRequest(prompt.Title, prompt.Message, actions), token)];
+            return choices[await PlatformSdk.ShowAlertAsync(new PlatformAlert(prompt.Title, prompt.Message, actions), token)];
 
             void Add(AppUpdateChoice choice, string text, PlatformAlertActionStyle style = PlatformAlertActionStyle.Default) {
                 if (text == null) return;

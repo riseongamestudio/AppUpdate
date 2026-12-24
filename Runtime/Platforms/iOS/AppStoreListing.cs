@@ -13,7 +13,6 @@ namespace RiseOn.AppUpdate.Platforms.IOS {
         // Named by Apple.
         public string version;
         public string minimumOsVersion;
-        public string trackViewUrl;
 
         /// <summary>Null when the store does not list the game.</summary>
         internal static AppStoreListing Parse(string json) => JsonUtility.FromJson<Lookup>(json)?.results is { Length: > 0 } results ? results[0] : null;

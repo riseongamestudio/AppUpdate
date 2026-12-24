@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using Cysharp.Threading.Tasks;
 using RiseOn.Core;
+using RiseOn.Platform;
 using UnityEditor;
 using UnityEngine;
 
@@ -24,9 +25,20 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
             _                                    => StoreCheck.Found(StoreState.NoUpdate)
         });
 
-        public UniTask<Result<AppUpdateCode>> UpdateAsync() {
-            Debug.Log($"{nameof(AppUpdateSdk)}: on a device the store opens now. The Editor's answers are picked in Project Settings > RiseOn > App Update.");
-            return UniTask.FromResult(Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened));
+        public async UniTask<Result<AppUpdateCode>> UpdateAsync() {
+            if (PlatformSdk.IsIOS) return await AppUpdatePlatform.OpenStorePageAsync();
+            // Nobody can answer in batch mode.
+            if (Application.isBatchMode) return Result<AppUpdateCode>.Success(AppUpdateCode.Canceled);
+
+            var screen = new PlayUpdateStandIn();
+            await screen.ShowAsync();
+            if (!screen.Installed) return Result<AppUpdateCode>.Success(AppUpdateCode.Canceled);
+
+            // Google Play closes the game and starts the new version.
+            Debug.Log($"{nameof(AppUpdateSdk)}: on a device the new version starts now, so Play mode ends.");
+            Simulation = AppUpdateSimulation.Latest;
+            EditorApplication.ExitPlaymode();
+            return Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened);
         }
     }
 }

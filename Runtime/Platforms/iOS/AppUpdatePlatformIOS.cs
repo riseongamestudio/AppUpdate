@@ -7,15 +7,14 @@ using UnityEngine;
 using UnityEngine.Networking;
 
 namespace RiseOn.AppUpdate.Platforms.IOS {
-    /// <summary>Reads the App Store's public listing and opens the game's page. iOS has no update over the game.</summary>
+    /// <summary>Reads the App Store's public listing and opens the game's page over it. iOS has no update over the game.</summary>
     internal sealed class AppUpdatePlatformIOS : IAppUpdatePlatform {
         private const int Timeout = 15;
 
-        private AppStoreListing listing;
-
         public async UniTask<StoreCheck> CheckAsync(CancellationToken token) {
+            AppStoreListing listing;
             try {
-                listing = await Find(token) ?? listing;
+                listing = await Find(token);
             } catch (UnityWebRequestException error) {
                 return StoreCheck.Failed("The App Store did not answer: " + error.Error, "HTTP", error.ResponseCode.ToString(), error);
             }
@@ -24,17 +23,7 @@ namespace RiseOn.AppUpdate.Platforms.IOS {
                 : listing.Check(AppUpdateSdk.CurrentVersion, UnityEngine.iOS.Device.systemVersion);
         }
 
-        public async UniTask<Result<AppUpdateCode>> UpdateAsync() {
-            // A required update can be known while the store check failed, so look the page up now.
-            if (listing == null) await CheckAsync(CancellationToken.None);
-            if (string.IsNullOrEmpty(listing?.trackViewUrl)) {
-                return Result<AppUpdateCode>.Failure(AppUpdateCode.StoreUnavailable, new ResultError(nameof(AppUpdateSdk.UpdateAsync), "The game's App Store page is unknown. Check the connection, and that the game is on sale."));
-            }
-
-            PlannedLeave.Next();
-            Application.OpenURL(listing.trackViewUrl);
-            return Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened);
-        }
+        public UniTask<Result<AppUpdateCode>> UpdateAsync() => AppUpdatePlatform.OpenStorePageAsync();
 
         // The player's region first. Without a region Apple looks in the United States only.
         private static async UniTask<AppStoreListing> Find(CancellationToken token) {

@@ -37,12 +37,7 @@ namespace RiseOn.AppUpdate.Platforms.Android {
             }
 
             // Google Play cannot update over the game here, for example for a build it did not install. Its page may still help.
-            PlannedLeave.Next();
-            using var bridge   = new AndroidJavaClass(BridgeClass);
-            using var activity = Activity;
-            return bridge.CallStatic<bool>("openStorePage", activity)
-                ? Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened)
-                : Result<AppUpdateCode>.Failure(AppUpdateCode.StoreUnavailable, new ResultError(nameof(AppUpdateSdk.UpdateAsync), "This device has no app that opens the game's Google Play page."));
+            return await AppUpdatePlatform.OpenStorePageAsync();
         }
 
         // The listener comes back on Android's UI thread.

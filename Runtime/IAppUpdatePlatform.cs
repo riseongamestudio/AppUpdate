@@ -2,6 +2,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using RiseOn.Core;
+using RiseOn.Platform;
 
 namespace RiseOn.AppUpdate {
     internal enum StoreState {
@@ -38,5 +39,13 @@ namespace RiseOn.AppUpdate {
         /// <summary>Null where there is no store.</summary>
         internal static IAppUpdatePlatform Installed { get; private set; }
         internal static void Install(IAppUpdatePlatform platform) { Installed = platform; }
+
+        /// <summary>For a store that cannot update over the game. Completes when the player is back.</summary>
+        internal static async UniTask<Result<AppUpdateCode>> OpenStorePageAsync() {
+            var page = await PlatformSdk.OpenStorePageAsync();
+            return page.IsSuccess
+                ? Result<AppUpdateCode>.Success(AppUpdateCode.StoreOpened)
+                : Result<AppUpdateCode>.Failure(AppUpdateCode.StoreUnavailable, new ResultError(nameof(AppUpdateSdk.UpdateAsync), page.Error.Message, exception: page.Error.Exception));
+        }
     }
 }

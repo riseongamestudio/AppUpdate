@@ -56,9 +56,8 @@ namespace RiseOn.AppUpdate.Tests.Editor {
 
         [Test]
         public void AppStoreListingIsRead() {
-            const string Json = "{\"resultCount\":1,\"results\":[{\"version\":\"1.5.2\",\"minimumOsVersion\":\"15.0\",\"trackViewUrl\":\"https://apps.apple.com/app/id1\"}]}";
+            const string Json = "{\"resultCount\":1,\"results\":[{\"version\":\"1.5.2\",\"minimumOsVersion\":\"15.0\"}]}";
             var listing = AppStoreListing.Parse(Json);
-            Assert.That(listing.trackViewUrl, Is.EqualTo("https://apps.apple.com/app/id1"));
             Assert.That(listing.Check("1.5.1", "17.2").State, Is.EqualTo(StoreState.Update));
             Assert.That(listing.Check("1.5.1", "14.8").State, Is.EqualTo(StoreState.NoUpdate), "the device cannot run the new version");
             Assert.That(listing.Check("1.5.2", "17.2").State, Is.EqualTo(StoreState.NoUpdateSeen));

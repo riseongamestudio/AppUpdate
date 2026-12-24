@@ -4,7 +4,9 @@
   "references": [
     "RiseOn.AppUpdate",
     "RiseOn.Core",
-    "UniTask"
+    "UniTask",
+    "RiseOn.Platform",
+    "RiseOn.Platform.Platforms.Editor"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],
