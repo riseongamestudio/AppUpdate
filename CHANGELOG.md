@@ -1,5 +1,9 @@
 # Change log
 
+## [2.0.1] - 2026-12-24
+
+- On Android the store page opens in Google Play itself. Phones with a second app store, such as Xiaomi's, asked the player which app to use.
+
 ## [2.0.0] - 2026-12-23
 
 - **Breaking:** needs RiseOn.Bootstrap 9. What happens when the step fails is now chosen in the step's own settings on the Bootstrap page. The default is to continue.
