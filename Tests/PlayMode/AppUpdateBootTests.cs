@@ -33,8 +33,13 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
             AppUpdateSettings.Current = settings = ScriptableObject.CreateInstance<AppUpdateSettings>();
         }
 
-        [TearDown]
-        public void TearDown() {
+        [UnityTearDown]
+        public IEnumerator TearDown() {
+            // A test that failed may leave its prompt open, which would make every later one Busy.
+            if (Dialog() is { } left) {
+                Submit(left.Query<Button>().ToList().First(button => button.enabledInHierarchy));
+                yield return Wait(() => Dialog() == null);
+            }
             AppUpdatePlatform.Install(kept);
             AppUpdateSettings.Current = null;
             UnityEngine.Object.Destroy(settings);
@@ -192,12 +197,17 @@ namespace RiseOn.AppUpdate.Tests.PlayMode {
         }
 
         private static BootStepSnapshot Step(BootHarness boot) => boot.Snapshot.Steps.Single();
-        private static VisualElement Dialog() => Resources.FindObjectsOfTypeAll<UIDocument>().Select(document => document.rootVisualElement?.Q("platform-alert")).FirstOrDefault(view => view != null);
+        // The open screen of com.riseon.platform's stand-in. One that is closing has no button to press.
+        private static VisualElement Dialog() => Resources.FindObjectsOfTypeAll<UIDocument>()
+            .Where(document => document.name == "RiseOn Platform Stand-ins" && document.rootVisualElement != null)
+            .SelectMany(document => document.rootVisualElement.Children())
+            .LastOrDefault(screen => screen.Query<Button>().ToList().Any(button => button.enabledInHierarchy));
         private static Button Find(string text) => Dialog().Query<Button>().ToList().SingleOrDefault(button => button.text == text);
         private static Result<AppUpdateCode> Failure() => Result<AppUpdateCode>.Failure(AppUpdateCode.StoreUnavailable, new ResultError("UpdateAsync", "no store"));
 
-        private static void Press(string text) {
-            var button = Find(text);
+        private static void Press(string text) => Submit(Find(text));
+
+        private static void Submit(Button button) {
             using var submit = NavigationSubmitEvent.GetPooled();
             submit.target = button;
             button.SendEvent(submit);

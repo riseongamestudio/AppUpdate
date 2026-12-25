@@ -1,5 +1,9 @@
 # Change log
 
+## [2.1.1] - 2026-12-25
+
+- The pack's own Play mode tests find the prompt of `com.riseon.platform` again. Nothing changes in a game.
+
 ## [2.1.0] - 2026-12-24
 
 - On iOS the App Store page opens over the game, so closing it returns to the game at once.
