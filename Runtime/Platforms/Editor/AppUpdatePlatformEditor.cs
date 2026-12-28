@@ -14,8 +14,8 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
 
         /// <summary>Kept for this user, not in the project.</summary>
         internal static AppUpdateSimulation Simulation {
-            get => (AppUpdateSimulation) EditorPrefs.GetInt(SimulationKey);
-            set => EditorPrefs.SetInt(SimulationKey, (int) value);
+            get => (AppUpdateSimulation) EditorDevice.GetInt(SimulationKey);
+            set => EditorDevice.SetInt(SimulationKey, (int) value);
         }
 
         public UniTask<StoreCheck> CheckAsync(CancellationToken token) => UniTask.FromResult(Simulation switch {

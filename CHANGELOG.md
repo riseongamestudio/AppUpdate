@@ -1,5 +1,9 @@
 # Change log
 
+## [2.1.2] - 2026-12-28
+
+- The Editor simulation picked on the settings page belongs to this project. Before, it changed every project on the computer.
+
 ## [2.1.1] - 2026-12-25
 
 - The pack's own Play mode tests find the prompt of `com.riseon.platform` again. Nothing changes in a game.
