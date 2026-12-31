@@ -43,7 +43,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.google", "com.cysharp", "com.annulusgames"] }
   ],
   "dependencies": {
-    "com.riseon.appupdate": "2.1.2"
+    "com.riseon.appupdate": "2.1.3"
   }
 }
 ```
@@ -171,3 +171,5 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT; see [LICENSE.md](LICENSE.md).
+
+The Editor update layout follows [Google's immediate-update example](https://developer.android.com/guide/playcore/in-app-updates). Its installation animation changes only the simulated result.

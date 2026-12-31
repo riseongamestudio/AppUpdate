@@ -26,18 +26,19 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
             bar.style.minHeight     = 44;
             if (installing < 0) bar.Add(IconButton(new StandInIcon(StandInIcon.Mark.Close, 18, Look.Ink), Close));
 
-            var title = Text(installing < 0 ? "Update available" : "Installing…", 28, Look.Ink);
-            title.style.marginTop = 28;
+            var title = Text(installing < 0 ? "Update available" : "Installing…", 24, Look.Ink);
+            title.style.marginTop = 44;
             var line = Text("To use this app, download the latest version.", 15, Look.Muted);
-            line.style.marginTop = 8;
+            line.style.marginTop = 24;
             var names = Column(Text(PlayerSettings.productName, 17, Look.Ink), Text("Everyone", 13, Look.Muted));
             names.style.marginLeft = 16;
-            var game = Row(GameIcon(56, 12), names);
-            game.style.marginTop = 28;
+            var game = Row(GameIcon(36, 8), names);
+            game.style.marginTop = 20;
 
             var page = Column(bar, title, line, game);
             Pad(page, 24, 8);
             page.style.flexGrow = 1;
+            GoogleTypeface(page);
             if (installing < 0) DrawOffer();
             else DrawProgress();
             return page;
@@ -46,7 +47,7 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
                 var news = Row(Text("What's new", 17, Look.Ink, true), new StandInIcon(StandInIcon.Mark.Down, 20, Look.Muted));
                 news.style.justifyContent = Justify.SpaceBetween;
                 news.style.marginTop      = 28;
-                news.style.flexGrow       = 1;
+                news.style.flexGrow       = 0;
                 news.style.alignItems     = Align.FlexStart;
                 var more   = Button("More info", 15, Look.Accent, Color.clear, 44, 22, () => { }, Look.Rule);
                 var update = Button("Update", 15, Look.OnAccent, Look.Accent, 44, 22, () => {
@@ -57,17 +58,48 @@ namespace RiseOn.AppUpdate.Platforms.Editor {
                 more.style.flexBasis = update.style.flexBasis = 0;
                 update.style.marginLeft = 12;
                 var buttons = Row(more, update);
+                buttons.style.marginTop = 32;
                 buttons.style.marginBottom = 16;
                 page.Add(news);
                 page.Add(buttons);
             }
 
             void DrawProgress() {
+                page.Clear();
+                var dots = new VisualElement();
+                dots.style.width = dots.style.height = 128;
+                dots.style.alignSelf = Align.Center;
+                dots.style.marginTop = 180;
+                foreach (var item in new[] {
+                    (x: 24f, y: 8f, radius: 9f, color: new Color(.2f, .76f, .94f)),
+                    (x: 60f, y: 8f, radius: 4f, color: new Color(.65f, .73f, .75f)),
+                    (x: 96f, y: 8f, radius: 9f, color: new Color(.65f, .73f, .75f)),
+                    (x: 60f, y: 44f, radius: 13f, color: new Color(.18f, .68f, .85f)),
+                    (x: 132f, y: 44f, radius: 9f, color: new Color(1, .55f, .2f)),
+                    (x: 24f, y: 80f, radius: 4f, color: new Color(.17f, .65f, .3f)),
+                    (x: 60f, y: 80f, radius: 4f, color: new Color(1, .83f, .2f)),
+                    (x: 96f, y: 116f, radius: 9f, color: new Color(1, .83f, .2f))
+                }) {
+                    var dot = new VisualElement();
+                    dot.style.position = UnityEngine.UIElements.Position.Absolute;
+                    dot.style.left = item.x - item.radius;
+                    dot.style.top = item.y - item.radius;
+                    dot.style.width = dot.style.height = item.radius * 2;
+                    dot.style.backgroundColor = item.color;
+                    Round(dot, item.radius, item.radius);
+                    dots.Add(dot);
+                }
+                page.Add(dots);
+                game.style.marginTop = 160;
+                page.Add(game);
+                var caption = Text("Installing…", 14, Look.Muted);
+                caption.style.marginTop = 16;
+                page.Add(caption);
                 var fill  = Line(Look.Accent);
                 var track = Column(fill);
                 fill.style.height = track.style.height = 4;
                 track.style.backgroundColor = Look.Rule;
-                track.style.marginTop       = 28;
+                track.style.marginTop       = 16;
                 Round(track, 2, 2);
                 Round(fill, 2, 2);
                 fill.style.width = Length.Percent(installing * 100);

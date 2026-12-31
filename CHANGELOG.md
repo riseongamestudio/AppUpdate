@@ -1,5 +1,9 @@
 # Change log
 
+## [2.1.3] - 2026-12-31
+
+- The Editor immediate-update offer and installation layout follow Google's published flow, including its spacing and progress screen.
+
 ## [2.1.2] - 2026-12-28
 
 - The Editor simulation picked on the settings page belongs to this project. Before, it changed every project on the computer.
